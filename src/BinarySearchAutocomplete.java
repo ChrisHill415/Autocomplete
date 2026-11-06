@@ -55,7 +55,7 @@ public class BinarySearchAutocomplete implements Autocompletor {
 	 *         being equal. If no such index exists, return -1 instead.
 	 */
 	public static int firstIndexOf(Term[] a, Term key, Comparator<Term> comparator) {
-		int index = BinarySearchLibrary.firstIndexSlow(Arrays.asList(a), key, comparator);
+		int index = BinarySearchLibrary.firstIndex(Arrays.asList(a), key, comparator);
 		return index;
 	}
 
@@ -73,7 +73,7 @@ public class BinarySearchAutocomplete implements Autocompletor {
 	 *         being equal. If no such index exists, return -1 instead.
 	 */
 	public static int lastIndexOf(Term[] a, Term key, Comparator<Term> comparator) {
-		int index = BinarySearchLibrary.lastIndexSlow(Arrays.asList(a), key, comparator);
+		int index = BinarySearchLibrary.lastIndex(Arrays.asList(a), key, comparator);
 		return index;
 	}
 
@@ -112,10 +112,25 @@ public class BinarySearchAutocomplete implements Autocompletor {
 			return new ArrayList<>();
 		}
 
-		// TODO: write code here for assignment
-		// maintain pq of size k
+		PriorityQueue<Term> pq = new PriorityQueue<>(Comparator.comparing(Term::getWeight));
+		for(int i = first; i <= last; i ++)
+		{
+			Term t = myTerms[i];
+			if(pq.size()<k)
+				pq.add(t);
+			else if(t.getWeight()>pq.peek().getWeight())
+			{
+				pq.remove();
+				pq.add(t);
+			}
+		}
+		LinkedList<Term> rets = new LinkedList<>();
+		while(!pq.isEmpty())
+		{
+			rets.addFirst(pq.remove());
+		}
 
-		return null;
+		return rets;
 	
 	}
 

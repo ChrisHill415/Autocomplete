@@ -75,13 +75,22 @@ public class BinarySearchLibrary {
 		int low = -1;
 		int high = list.size()-1;
 		
-		// (low,high] contains target
-		// TODO: write method
-		
+		while (low+1 != high) { 
+			int mid = (high-low)/2 + low;
+			if(comp.compare(list.get(mid),target) < 0)
+			{
+				low = mid;
+			}
+			else
+				{
+					high = mid;
+				}
+		}
+		if(comp.compare(list.get(high),target) == 0)
+			return high;
 		return -1;
-		
-		
 	}
+	
 
 	/**
 	 * Return the index of the last object (largest index)
@@ -102,9 +111,19 @@ public class BinarySearchLibrary {
 		int low = 0;
 		int high = list.size();
 		
-		// target in [low,high)
-		// TODO: write  method
-		
+		while (low+1 != high) { 
+			int mid = (high-low)/2 + low;
+			if(comp.compare(list.get(mid),target) > 0)
+			{
+				high = mid;
+			}
+			else
+				{
+					low = mid;
+				}
+		}
+		if(comp.compare(list.get(low),target) == 0)
+			return low;
 		return -1;
 	}
 

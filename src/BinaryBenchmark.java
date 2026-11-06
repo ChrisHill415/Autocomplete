@@ -123,6 +123,6 @@ public class BinaryBenchmark {
 	public static void main(String[] args) {
 		BinaryBenchmark bbm = new BinaryBenchmark();
 		bbm.firstResults();
-        //bbm.lastResults();
+        bbm.lastResults();
 	}
 }

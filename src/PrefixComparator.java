@@ -44,6 +44,27 @@ public class    PrefixComparator implements Comparator<Term> {
     public int compare(Term v, Term w) {
         // TODO: change this to use myPrefixSize as specified,
         // replacing line below with loop and code
-        return v.getWord().compareTo(w.getWord());
+        int length = myPrefixSize;
+        if(length>v.getWord().length())
+        {
+            length = v.getWord().length();
+        }
+        if(length>w.getWord().length())
+        {
+            length = w.getWord().length();
+        }
+        for(int i = 0; i < length; i ++)
+        {
+            char vChar = v.getWord().charAt(i);
+            char wChar = w.getWord().charAt(i);
+            if(vChar != wChar)
+            {
+                return vChar - wChar;
+            }
+        }
+
+        if(myPrefixSize == length)
+            return 0;
+        return v.getWord().length() - w.getWord().length();
     }
 }
