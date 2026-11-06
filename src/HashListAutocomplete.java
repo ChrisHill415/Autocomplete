@@ -34,7 +34,7 @@ public class HashListAutocomplete implements Autocompletor {
 
     @Override
     public void initialize(String[] terms, double[] weights) {
-
+        myMap = new HashMap<>();
         if (terms.length != weights.length) {
             throw new IllegalArgumentException("terms and weights are not the same length");
 }
